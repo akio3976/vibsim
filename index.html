@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>餐箱悬挂 · 汤碗液面模拟</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="title">
+      <h1>餐箱悬挂 · 汤碗液面模拟</h1>
+      <p>侧视 · 餐箱 20 cm / 1 kg（无缓冲层）· 汤碗 Φ12 cm × 6 cm，装汤 80% · 顶部中点悬挂，可切换锁止</p>
+    </div>
+    <div class="tags">
+      <span>刚性吊挂</span>
+      <span>箱体：单摆</span>
+      <span>汤：一阶晃动</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="stage">
+      <canvas id="scene"></canvas>
+      <div class="stage-hud">
+        <div class="hud-item"><span>加速度 a</span><b id="hud-a">0.00</b><i>m/s²</i></div>
+        <div class="hud-item"><span>车速 v</span><b id="hud-v">0.00</b><i>m/s</i></div>
+      </div>
+      <div class="stage-note" id="stage-note"></div>
+    </section>
+
+    <aside class="panel">
+      <div class="block">
+        <label class="field">
+          <span>速度变化量 Δv</span>
+          <div class="input"><input id="dv" type="number" value="10.0" min="1" max="40" step="0.5" /><em>km/h</em></div>
+        </label>
+        <input id="dv-range" class="range" type="range" min="1" max="40" step="0.5" value="10.0" />
+
+        <label class="field">
+          <span>变化时间 Δt</span>
+          <div class="input"><input id="dt" type="number" value="1.2" min="0.1" max="3" step="0.05" /><em>s</em></div>
+        </label>
+        <input id="dt-range" class="range" type="range" min="0.1" max="3" step="0.05" value="1.2" />
+
+        <div class="field">
+          <span>箱体约束</span>
+          <div class="seg" id="seg-lock">
+            <button data-v="free" class="on">悬挂</button>
+            <button data-v="locked">锁止</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span>汤碗位置</span>
+          <div class="seg" id="seg-bowl">
+            <button data-v="fixed" class="on">固定</button>
+            <button data-v="center">居中</button>
+            <button data-v="free">滑动</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span>场景</span>
+          <div class="seg" id="seg-dir">
+            <button data-v="1" class="on">加速</button>
+            <button data-v="-1">减速</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span>加速度曲线</span>
+          <div class="seg" id="seg-shape">
+            <button data-v="smooth" class="on">平顺</button>
+            <button data-v="step">阶跃</button>
+          </div>
+        </div>
+
+        <p class="hint" id="hint">悬挂 · Δv 2.78 m/s · 平均 2.31 m/s² · 峰值 3.47 m/s²</p>
+      </div>
+
+      <div class="actions">
+        <button id="run" class="primary">开始模拟</button>
+        <button id="reset" class="ghost">重置</button>
+      </div>
+
+      <div class="block readout">
+        <div><span>峰值加速度</span><b id="r-amax">—</b></div>
+        <div><span>箱体最大倾角</span><b id="r-th">—</b></div>
+        <div><span>液面最大倾角</span><b id="r-psi">—</b></div>
+        <div><span>汤碗最大偏移</span><b id="r-xb">—</b></div>
+        <div><span>碗口最小余量</span><b id="r-clear">—</b></div>
+        <div><span>是否溢流</span><b id="r-spill">—</b></div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="chartwrap">
+    <canvas id="chart"></canvas>
+    <div class="legend">
+      <span><i class="sw green"></i>箱体倾角 θ（相对竖直）</span>
+      <span><i class="sw amber"></i>液面倾角 φ（相对碗底）</span>
+      <span><i class="sw red"></i>φ 越过碗沿的溢流段</span>
+      <span class="time" id="clock">t = 0.00 s</span>
+    </div>
+  </footer>
+
+</div>
+<script src="sim.js"></script>
+</body>
+</html>
